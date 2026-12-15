@@ -2,7 +2,7 @@
 
 A single-page tool that reads the sky at a moment and a place the way a panchanga reads it: what the sky was, what the tradition calls it, and the arithmetic behind every name.
 
-Everything runs in the browser. One HTML file, no build step, no server, no keys, no network calls. Open `index.html` and it works offline.
+Everything runs in the browser. No server, no keys, no network calls, no analytics. The page works offline.
 
 ## What it shows
 
@@ -13,6 +13,12 @@ Everything runs in the browser. One HTML file, no build step, no server, no keys
 - A card export at 1080 by 1350.
 
 Place is chosen on a rotatable globe, with typed coordinates available for precision.
+
+## How it fits together
+
+![Architecture of the tool](architecture.svg)
+
+The inputs are a date, a time and a place. astronomy-engine turns that moment into positions, sidereal time and the ascendant, with the Lahiri ayanamsa applied for the sidereal reading. The d3-celestial catalogue supplies the stars and constellation lines. The five derivations run off the sun and moon longitudes, and each one is shown next to the verse that names it. The dome plate and the 3D scene draw from the same numbers, and the card export draws the reading again on a second canvas.
 
 ## Sources
 

@@ -199,12 +199,10 @@
     var time = A.MakeTime(date);
     var obs = new A.Observer(inp.lat, inp.lon, 0);
     var rotECT_EQD = A.Rotation_ECT_EQD(time);
-    var rotEQJ_ECT = A.Rotation_EQJ_ECT(time);
-
     function eclLon(key) {
       if (key === 'Sun') return norm360(A.SunPosition(time).elon);
       if (key === 'Moon') return norm360(A.EclipticGeoMoon(time).lon);
-      var v = A.RotateVector(rotEQJ_ECT, A.GeoVector(key, time, true));
+      var v = A.GeoVector(key, time, true);
       return norm360(A.Ecliptic(v).elon);
     }
 
